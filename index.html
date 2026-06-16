@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joel Martin | Artist Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #111;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f1f1f, #2d2d2d);
+      padding: 20px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      color: #ffb347;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #ffb347;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero {
+      text-align: center;
+      background: url('[images.unsplash.com](https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1400&q=80)') center/cover no-repeat;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #ffb347;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #ffb347;
+      color: #111;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffd089;
+      transform: scale(1.05);
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      color: #ffb347;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #1b1b1b;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(255, 179, 71, 0.25);
+    }
+
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      color: #ffb347;
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      color: #ddd;
+    }
+
+    .animation-box {
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .animation-preview {
+      margin-top: 30px;
+      padding: 40px;
+      background: #1b1b1b;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .moving-shape {
+      width: 80px;
+      height: 80px;
+      background: #ffb347;
+      border-radius: 50%;
+      margin: 30px auto;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-60px) scale(1.1);
+      }
+    }
+
+    footer {
+      background: #0d0d0d;
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1>Joel Martin</h1>
+      <ul>
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About Me</a></li>
+        <li><a href="#drawings" class="nav-link">Hand Made Drawings</a></li>
+        <li><a href="#digital" class="nav-link">Digital Art</a></li>
+        <li><a href="#animation" class="nav-link">Animation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Welcome to My Portfolio</h2>
+      <p>
+        I am Joel Martin, an artist passionate about visual storytelling through
+        traditional drawing, digital illustration, and animation.
+      </p>
+      <a href="#about" class="btn">Explore My Work</a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2 class="section-title">About Me</h2>
+    <p>
+      Hello, I am Joel Martin, an artist who enjoys creating expressive and imaginative
+      artwork across different mediums. My portfolio reflects my journey through
+      hand made sketches, digital paintings, and animated experiments. Each piece
+      is a step in exploring creativity, emotion, and storytelling through art.
+    </p>
+  </section>
+
+  <section id="drawings">
+    <h2 class="section-title">Hand Made Drawings</h2>
+    <div class="gallery">
+      <div class="card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80)" alt="Pencil sketch" />
+        <div class="card-content">
+          <h3>Pencil Portrait</h3>
+          <p>A hand drawn portrait focused on emotion, shading, and realistic detail.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80)" alt="Sketch artwork" />
+        <div class="card-content">
+          <h3>Concept Sketch</h3>
+          <p>An early concept drawing exploring composition and visual ideas.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80)" alt="Ink drawing" />
+        <div class="card-content">
+          <h3>Ink Study</h3>
+          <p>A black ink piece emphasizing texture, contrast, and strong linework.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="digital">
+    <h2 class="section-title">Digital Art</h2>
+    <div class="gallery">
+      <div class="card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80)" alt="Digital art project" />
+        <div class="card-content">
+          <h3>Fantasy Landscape</h3>
+          <p>A digital illustration blending color, atmosphere, and world-building.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=800&q=80)" alt="Creative digital design" />
+        <div class="card-content">
+          <h3>Character Design</h3>
+          <p>A stylized digital character created with bold shapes and vibrant tones.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1516382799247-87df95d790b7?auto=format&fit=crop&w=800&q=80)" alt="Modern illustration" />
+        <div class="card-content">
+          <h3>Abstract Composition</h3>
+          <p>An experimental digital piece playing with movement, color, and mood.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="animation">
+    <h2 class="section-title">Animation</h2>
+    <div class="animation-box">
+      <p>
+        Animation allows me to bring still images to life. This section represents
+        motion, timing, and expression through a simple animated visual element.
+      </p>
+      <div class="animation-preview">
+        <h3>Animated Motion Preview</h3>
+        <div class="moving-shape" id="shape"></div>
+        <button class="btn" onclick="changeColor()">Change Animation Color</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Joel Martin | Artist Portfolio</p>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    function changeColor() {
+      const shape = document.getElementById('shape');
+      const colors = ['#ffb347', '#00d4ff', '#ff5c8a', '#7dff7d', '#c084fc'];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      shape.style.background = randomColor;
+    }
+  </script>
+
+</body>
+</html>
